@@ -1,12 +1,12 @@
 {
-  "bundleVersion": "0.3.1",
-  "sourceCommit": "7a710e49b5bd08e773e65c53cb52e530af2d8244",
-  "manifestUrl": "https://enterprise.superpowerapplications.com/downloads/enterprise-ai-superpower/versions/0.3.1/manifest.json",
-  "skillArchiveSha256": "918222a2f4e127bdc90f11db88fbd0ec8d992f80cbe20a585998ea9b7dae53be",
-  "skillVersion": "0.3.1",
+  "bundleVersion": "0.3.2",
+  "sourceCommit": "c8d019935080e8e32d532cd8d10883007c56ade5",
+  "manifestUrl": "https://enterprise.superpowerapplications.com/downloads/enterprise-ai-superpower/versions/0.3.2/manifest.json",
+  "skillArchiveSha256": "027ab44be2bedaaaf609ca1fd99415b3df2e01df61f53501c0e96b194c6289e5",
+  "skillVersion": "0.3.2",
   "files": {
     "setup.sh": "189f61db6b034f4555edb16b27d59038f6579794b4cc67f1e752d25162de0bf8",
-    "skill-project.json": "a7843b74f718c7f46277f63d763faddbb3cf5525936a2063119644c26effcbd9",
+    "skill-project.json": "dfe5b2b1b1b6a986112728d759a9c7f326cadfbca1a3050ed8c2e0272a389035",
     "SKILL.md": "d26238c5b1554d30287c7e007492f92244690f2d1f3e5b4f95bf28e23a8445b4",
     "requirements-analysis.txt": "3c1bc818aeb336a9bbc8776e1db86dc1218c17f289d49ec40fc658237c41b07a",
     "tracing/registry.json": "612f285eb7b3a84a51fce149f6bb2bcf8ab0c9e5e5a45c1deeadc4349d200d7a",
