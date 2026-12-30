@@ -1,0 +1,117 @@
+{
+  "selection": "Builder-owned standard components, retained from the existing semantic page kit, plus the actual Omni SQL visualization definition/compiler/renderer. Distributed once as a pinned local npm dependency; business source has no host, UI, SDK or tooling copies.",
+  "files": [
+    {
+      "source": "frontend/src/components/ui/input.tsx",
+      "sourceSha256": "65848da76834211a6c0c24c226b9444421f42e8c96c8cada642137ebcdbc16c9",
+      "target": "src/primitives/input.tsx",
+      "targetSha256": "21fd2c51b2d6b04e0c7bdfe0a59d79457ae84cebaa7944679fe3c07478a1da6b",
+      "adaptation": "Package-owned import paths; business consumer uses fixed dependency."
+    },
+    {
+      "source": "frontend/src/components/ui/button.tsx",
+      "sourceSha256": "3042fe03197e2afbc1e5f53f1018439add52a66363bd85f2f439b7b2cfa9039a",
+      "target": "src/primitives/button.tsx",
+      "targetSha256": "ddbe816e402809a2a448c866a9bea14873bc944866e8277a91bc2de58a81bbad",
+      "adaptation": "Package-owned import paths; business consumer uses fixed dependency."
+    },
+    {
+      "source": "frontend/src/lib/utils.js",
+      "sourceSha256": "55bbdc94cef3e0c8a8bba386e94f97228dd2c967fe61466fc565378890550c08",
+      "target": "src/utils.js",
+      "targetSha256": "55bbdc94cef3e0c8a8bba386e94f97228dd2c967fe61466fc565378890550c08",
+      "adaptation": "Package-owned import paths; business consumer uses fixed dependency."
+    },
+    {
+      "source": "frontend/src/components/omni/ui/select.tsx",
+      "sourceSha256": "dcb38750e727006ce0820df0c85d4e2e3081eb86174adb56c3a4f1bb262886d3",
+      "target": "src/select.tsx",
+      "targetSha256": "3c70cd1916d7cebf50fcc885536d3a6ed395a83d1929ec9cee7825d0b1d5baaa",
+      "adaptation": "Preserved Radix behavior and scoped portal/theme; use lucide icons and local primitive paths. Package-owned import paths; business consumer uses fixed dependency."
+    },
+    {
+      "source": "omni-builder/development/omni-runtime/page/templates/pages/_shared/ui.tsx",
+      "sourceSha256": "ecb73973c84c448299cc8f72450259c741dbd6cc8cdfaeaa92f8822a9c029b67",
+      "target": "src/ui.tsx",
+      "targetSha256": "42931e577229b347fa6f61130200034667b5525b8983e523791a2cb6c233d619",
+      "adaptation": "Selected Field/Card/PageShell/loading/error patterns; English copy, existing shadcn controls and explicit retry. Package-owned import paths; business consumer uses fixed dependency."
+    },
+    {
+      "source": "omni-builder/development/omni-runtime/page/templates/pages/_shared/portal.tsx",
+      "sourceSha256": "06c0723ce271c93f0a824d77cb89807b4532ef92547af9a99013f170dc8207f2",
+      "target": "src/portal.tsx",
+      "targetSha256": "591ff6ecb59b85c4d37a0b4c1f0610708d781bc860671e34a8da9a48869fdd3e",
+      "adaptation": "Only the independent document theme root; no ATS canvas, positioning engine or global style injection. Package-owned import paths; business consumer uses fixed dependency."
+    },
+    {
+      "source": "omni-builder/development/omni-runtime/page/templates/pages/_shared/auto.tsx",
+      "sourceSha256": "5c137a05f877f30c7962901e8b4e0bffb96452e1760c2b1052d6196a84a27ee7",
+      "target": "src/fields.tsx",
+      "targetSha256": "62991e2a819e19f63875c0124806dc78e556242720bc9c7fb00e6f163ec96ab4",
+      "adaptation": "Schema-driven controlled fields; canonical FieldSchema replaces Omni Node; select emits typed values, Base UI owns checkbox behavior. Package-owned import paths; business consumer uses fixed dependency. Live selects consume declared observed value/label sources; typed acceptance remains shared with Agents."
+    },
+    {
+      "source": "omni-builder/development/omni-runtime/page/templates/pages/_shared/auto.tsx",
+      "sourceSha256": "5c137a05f877f30c7962901e8b4e0bffb96452e1760c2b1052d6196a84a27ee7",
+      "target": "src/read.tsx",
+      "targetSha256": "7ca435421ad94e57819a9e370ae1d6feea0c0030d2bbda79148809d0f60b7c79",
+      "adaptation": "Schema-driven read-only tables/objects; no editable-row machinery or company-specific sources. Package-owned import paths; business consumer uses fixed dependency. Optional cell rendering composes existing controls for metric drilldown; column declarations remain schema-owned. Controlled server-sorting headers expose aria-sort; optional cell styles preserve shared columns and do not alter data."
+    },
+    {
+      "source": "omni-builder/development/omni-runtime/page/templates/pages/_shared/schema.ts",
+      "sourceSha256": "85532ea0ac38f8d80f2713a3467e418d2682a5354e1bcdedbdcf5ae08e4467f7",
+      "target": "src/viz/definition.ts",
+      "adaptation": "Omni protocol/compiler/rendering retained; package-local imports, existing Page lifecycle and SQL API adapter. AutoViz fetching hooks replaced by Viz ownership; English copy and accessible chart labels.",
+      "targetSha256": "85532ea0ac38f8d80f2713a3467e418d2682a5354e1bcdedbdcf5ae08e4467f7"
+    },
+    {
+      "source": "omni-builder/development/omni-runtime/page/templates/pages/_shared/viz.ts",
+      "sourceSha256": "fa6a4f5459c2fd531335692d824af98f1b62549d003f637a5e44c7750bcbdfdf",
+      "target": "src/viz/compile-query.ts",
+      "adaptation": "Omni protocol/compiler/rendering retained; package-local imports, existing Page lifecycle and SQL API adapter. AutoViz fetching hooks replaced by Viz ownership; English copy and accessible chart labels.",
+      "targetSha256": "f699bebc1db2d65deb62b2d057baae168d7bed0d48242e890aa12e4c66307a7d"
+    },
+    {
+      "source": "omni-builder/development/omni-runtime/page/templates/pages/_shared/AutoViz.tsx",
+      "sourceSha256": "d008f7b21f5a4e167850f8507cec5d0a9a0ca7f8e088e4858c1caf6de25979e5",
+      "target": "src/viz/AutoViz.tsx",
+      "adaptation": "Omni protocol/compiler/rendering retained; package-local imports, existing Page lifecycle and SQL API adapter. AutoViz fetching hooks replaced by Viz ownership; English copy and accessible chart labels.",
+      "targetSha256": "77b77fa4665920cba752a2b8030bbcf8b50d774ab2f0a337915b787c1a039724"
+    },
+    {
+      "source": "omni-builder/development/omni-runtime/page/components/ui/drawer.tsx",
+      "sourceSha256": "fa2120e7e1e1ab0a6885d4e3c2fc858265cfa8dda115416db574bd0e090e33bd",
+      "target": "src/drawer.tsx",
+      "targetSha256": "c8ae7fffb3fb0d75b986a827bb2024d1fb1d4a334180906e56ebc7bc0c6c20f3",
+      "adaptation": "Preserved Radix Dialog modal, Escape and focus behavior. Reuse the existing Page portal/theme; English labels and lucide icon. No runner or host adapter."
+    },
+    {
+      "source": "omni-builder/development/omni-runtime/page/templates/pages/_shared/ui/daterange.tsx",
+      "sourceSha256": "ccd0c81e50b17f6f4fba488ee6c55910339b2ae58399ef3b060cdc739c4e2fa0",
+      "target": "src/date-range.tsx",
+      "targetSha256": "64237ac2d5ffc7432c5464cafe4bdec08cda01e5c3d662852e8fe1e1c9e3460e",
+      "adaptation": "Retained Omni preset/custom inclusive value protocol, DayPicker range rendering, two-click/reverse draft selection. English labels/icons, selected report time zone, all-date key and disabled state; existing shadcn/Base UI Popover replaces manual FloatingLayer dismissal and owns Escape/focus/collision. No calendar grid is authored here."
+    },
+    {
+      "source": "omni-builder/development/omni-runtime/page/templates/pages/_shared/ui/daterange.css",
+      "sourceSha256": "8ee0b0a355595b100db187ca08f24a3b32797709469163387ee2a9f1a4bccceb",
+      "target": "src/date-range.css",
+      "targetSha256": "90068f2a955aa12b89dfe7c5f6ffd6224096150dd88a3c62124a0dee85b0520c",
+      "adaptation": "Mother DayPicker styles retained; compact Page toolbar, English presets and narrow single-month popup."
+    },
+    {
+      "source": "frontend/src/components/ui/popover.tsx",
+      "sourceSha256": "5fecff622f4eecc06e8be32bface11c59d529be5c0a1484c78c9e40530b2b7d0",
+      "target": "src/popover.tsx",
+      "targetSha256": "43a3e2e43d4d4b832f9fc779e9c8a825db838a87191451a37f7fd27fdd974ac0",
+      "adaptation": "Existing shadcn/Base UI Popover with the shared Page portal/theme and collision padding; no custom overlay engine."
+    },
+    {
+      "source": "omni-builder/development/omni-runtime/page/components/ui/tooltip.tsx",
+      "sourceSha256": "f5041b2608b4cc4ef6379d38ccdc3653c9d82e6e4438e58cdcee1411ad20b83e",
+      "target": "src/tooltip.tsx",
+      "targetSha256": "4dc5c602e8b48a7e6779a1485f0aa7eb18568f2ad191746bbffd52919f460256",
+      "adaptation": "Only package-local import paths; original Radix Tooltip owns hover/focus delay, Escape, collision and accessible description. Existing scoped Page portal retained."
+    }
+  ]
+}

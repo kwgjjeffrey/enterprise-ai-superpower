@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "name": "enterprise-ai-superpower",
+  "repository": "kwgjjeffrey/enterprise-ai-superpower",
+  "version": "0.3.0",
+  "sourceDirectory": "skill/enterprise-ai-superpower",
+  "releaseChannel": "https://enterprise.superpowerapplications.com/downloads/enterprise-ai-superpower/stable.json",
+  "artifactPaths": [
+    "SKILL.md",
+    "skill-project.json",
+    "setup.sh",
+    "setup",
+    "semantics",
+    "action",
+    "recruiting",
+    "builder",
+    "utils",
+    "tracing/registry.json",
+    "release/SKILL.md",
+    "requirements-analysis.txt"
+  ],
+  "componentVersions": {
+    "skill": "0.3.0",
+    "runtime": "0.3.0"
+  },
+  "sourceRepository": "https://github.com/kwgjjeffrey/enterprise-ai-superpower"
+}

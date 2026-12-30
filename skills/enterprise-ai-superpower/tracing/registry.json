@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "unit": "ats-skill",
+  "operations": [
+    {
+      "id": "ats.skill.run_sql",
+      "description": "Execute a semantic SQL query from CLI startup to formatted output",
+      "owner": "skill",
+      "status": "active",
+      "entry": {
+        "kind": "command",
+        "executable": "python3",
+        "args": [
+          "skill/enterprise-ai-superpower/action/run_sql.py"
+        ]
+      },
+      "completion": {
+        "success": "Query output is written and the CLI exits zero",
+        "failure": "Query fails or the CLI exits nonzero"
+      },
+      "source": {
+        "path": "skill/enterprise-ai-superpower/action/run_sql.py",
+        "function": "_main"
+      }
+    }
+  ],
+  "spans": [
+    {
+      "id": "ats.daemon.sql",
+      "description": "ats.daemon.sql",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/broker.rs",
+        "function": "execute"
+      }
+    },
+    {
+      "id": "ats.daemon.sql.origin",
+      "description": "ats.daemon.sql.origin",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/broker.rs",
+        "function": "semantic_origin"
+      }
+    },
+    {
+      "id": "ats.daemon.sql.auth",
+      "description": "ats.daemon.sql.auth",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/broker.rs",
+        "function": "token"
+      }
+    },
+    {
+      "id": "ats.daemon.sql.semantics",
+      "description": "ats.daemon.sql.semantics",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/broker.rs",
+        "function": "semantics"
+      }
+    },
+    {
+      "id": "ats.daemon.sql.semantics.headers",
+      "description": "ats.daemon.sql.semantics.headers",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/broker.rs",
+        "function": "semantics"
+      }
+    },
+    {
+      "id": "ats.daemon.sql.semantics.decode",
+      "description": "ats.daemon.sql.semantics.decode",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/broker.rs",
+        "function": "semantics"
+      }
+    },
+    {
+      "id": "ats.daemon.sql.application",
+      "description": "ats.daemon.sql.application",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/broker.rs",
+        "function": "execute_inner"
+      }
+    },
+    {
+      "id": "ats.daemon.sql.application.headers",
+      "description": "ats.daemon.sql.application.headers",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/broker.rs",
+        "function": "execute_inner"
+      }
+    },
+    {
+      "id": "ats.daemon.sql.application.decode",
+      "description": "ats.daemon.sql.application.decode",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/broker.rs",
+        "function": "execute_inner"
+      }
+    },
+    {
+      "id": "ats.skill.sql.runtime",
+      "description": "ats.skill.sql.runtime",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/utils/runtime_client.py",
+        "function": "ensure_runtime"
+      }
+    },
+    {
+      "id": "ats.skill.sql.request",
+      "description": "ats.skill.sql.request",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/utils/runtime_client.py",
+        "function": "_request"
+      }
+    },
+    {
+      "id": "ats.skill.sql.decode",
+      "description": "ats.skill.sql.decode",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/utils/runtime_client.py",
+        "function": "_request"
+      }
+    },
+    {
+      "id": "ats.skill.sql.output",
+      "description": "ats.skill.sql.output",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/action/run_sql.py",
+        "function": "_main"
+      }
+    }
+  ]
+}
