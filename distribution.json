@@ -1,12 +1,12 @@
 {
-  "bundleVersion": "0.3.0",
-  "sourceCommit": "23e7d59cccfdbe8d553a578046754cb490ad992c",
-  "manifestUrl": "https://enterprise.superpowerapplications.com/downloads/enterprise-ai-superpower/versions/0.3.0/manifest.json",
-  "skillArchiveSha256": "066d6942dce7c85f9c9f61cb3611c2562ffc763a6608e4cb1317426419e41ddc",
-  "skillVersion": "0.3.0",
+  "bundleVersion": "0.3.1",
+  "sourceCommit": "7a710e49b5bd08e773e65c53cb52e530af2d8244",
+  "manifestUrl": "https://enterprise.superpowerapplications.com/downloads/enterprise-ai-superpower/versions/0.3.1/manifest.json",
+  "skillArchiveSha256": "918222a2f4e127bdc90f11db88fbd0ec8d992f80cbe20a585998ea9b7dae53be",
+  "skillVersion": "0.3.1",
   "files": {
     "setup.sh": "189f61db6b034f4555edb16b27d59038f6579794b4cc67f1e752d25162de0bf8",
-    "skill-project.json": "d7fda172893dc0da267d246270e64eaae8dc67734e5c308f8df1487852d230e3",
+    "skill-project.json": "a7843b74f718c7f46277f63d763faddbb3cf5525936a2063119644c26effcbd9",
     "SKILL.md": "d26238c5b1554d30287c7e007492f92244690f2d1f3e5b4f95bf28e23a8445b4",
     "requirements-analysis.txt": "3c1bc818aeb336a9bbc8776e1db86dc1218c17f289d49ec40fc658237c41b07a",
     "tracing/registry.json": "612f285eb7b3a84a51fce149f6bb2bcf8ab0c9e5e5a45c1deeadc4349d200d7a",
@@ -121,7 +121,7 @@
     "utils/_vendor/yaml/serializer.py": "0a1b85826854d35863e31808f0668abfabdf33606e8f06bd8bb7761401e3edc0",
     "utils/_vendor/yaml/nodes.py": "80f28d8fca4a09d87677882bde021820d9cf39a3b11a12405226211919cf13ce",
     "utils/_vendor/yaml/emitter.py": "8e086d694ede170837d5b1b407b45979aff6f40762f422a65eafd08e04290a44",
-    "setup/scripts/manage_skill_installation.py": "c5a7e5bc901b46a359517757c2e40a4409a772f2de2aa0d3e332e98bb109ab07"
+    "setup/scripts/manage_skill_installation.py": "c329ab6b8325d08bb03c03ed0d98e3c955116527b56e6be87a9158f58e31be26"
   },
   "builderSkillSha256": "36497b7e6357b0cc89b3bbee24ecd175127776d364cbeba399841c30452e5c48"
 }

@@ -212,6 +212,7 @@ def required_skill_files(version):
 
 
 def ensure_component(home, kind, version, artifact, target):
+    requires_glance = kind == "runtime" and tuple(map(int, version.split("."))) >= (0, 3, 0)
     destination = home / "packages" / kind / version / target
     if destination.resolve() != destination:
         raise ValueError("An immutable component must not be a symbolic link.")
@@ -222,6 +223,8 @@ def ensure_component(home, kind, version, artifact, target):
             raise ValueError("An existing immutable component has a different artifact identity.")
         required=destination / ("ats-daemon" if kind=="runtime" else "SKILL.md")
         healthy = required.is_file()
+        if requires_glance:
+            healthy = healthy and (destination / "glance/glance.html").is_file()
         if healthy and kind == "runtime":
             try:
                 check = subprocess.run([str(required), "--version"], capture_output=True, text=True, timeout=10)
@@ -245,6 +248,8 @@ def ensure_component(home, kind, version, artifact, target):
         extract_package(content, staged)
         atomic_json(staged / ".artifact.json", artifact)
         if kind == "runtime":
+            if requires_glance and not (staged / "glance/glance.html").is_file():
+                raise ValueError("The downloaded runtime is missing Glance.")
             result = subprocess.run([str(staged / "ats-daemon"), "--version"],
                                     capture_output=True, text=True, timeout=10)
             if result.returncode or result.stdout.strip() != f"enterprise-ai-daemon {version}":
@@ -463,9 +468,14 @@ def activating_release(home, target, manifest_url, origin, port):
         activation.parent.mkdir(parents=True, exist_ok=True)
         required_skill_files = [file.relative_to(skill) for file in skill.rglob('*') if file.is_file()]
         repair_activation = activation.exists() and any(not (activation / 'skill' / file).is_file() for file in required_skill_files)
-        native_picker = runtime / 'Enterprise AI Path Picker.app'
-        if activation.exists() and native_picker.is_dir():
-            repair_activation = repair_activation or not (activation / 'skill/local-runtime/bin/Enterprise AI Path Picker.app/Contents/MacOS/ats-daemon').is_file()
+        # On macOS current_exe() can retain the launcher's symlink path.
+        # Keep the UI and picker next to both names of the executable.
+        companions = ("Enterprise AI Path Picker.app", "glance")
+        launcher = activation / "skill/local-runtime/bin"
+        if activation.exists():
+            for name in companions:
+                if (runtime / name).is_dir() and (launcher / name).resolve() != runtime / name:
+                    repair_activation = True
         if not activation.exists() or repair_activation:
             with tempfile.TemporaryDirectory(prefix=".activation-", dir=activation.parent) as temporary:
                 staged = Path(temporary) / "release"
@@ -474,8 +484,9 @@ def activating_release(home, target, manifest_url, origin, port):
                 binary = staged / "skill/local-runtime/bin/ats-daemon"
                 binary.parent.mkdir(parents=True)
                 binary.symlink_to(runtime / "ats-daemon")
-                if native_picker.is_dir():
-                    (binary.parent / native_picker.name).symlink_to(native_picker, target_is_directory=True)
+                for name in companions:
+                    if (runtime / name).is_dir():
+                        (binary.parent / name).symlink_to(runtime / name, target_is_directory=True)
                 previous = prior.get('previous') if repair_activation and prior else str((home / "current").resolve()) if prior else None
                 receipt = {
                     "name": NAME, "manifestSha256": identity, "manifestUrl": manifest_url,
@@ -688,7 +699,11 @@ def main():
     npx = read_json(target / "skill-project.json") if launching and npx_managed_skill(target) else None
     needs_alignment = npx and (not receipt or npx.get("version") != receipt["componentVersions"]["skill"]
                                or npx.get("componentVersions", receipt["componentVersions"]) != receipt["componentVersions"])
-    if launching and (needs_alignment or (not receipt and args.command == "start")):
+    # The web startup command can also repair a pre-0.3.1 activation.
+    launcher = home / "current/skill/local-runtime/bin"
+    missing_glance = (launching and receipt and not (launcher / "glance/glance.html").is_file()
+                      and tuple(map(int, receipt["componentVersions"]["runtime"].split("."))) >= (0, 3, 0))
+    if launching and (needs_alignment or missing_glance or (not receipt and args.command == "start")):
         with activating_release(home, target, manifest_url, origin, port) as (receipt, settings):
             versions = receipt["componentVersions"]
             print(f"Enterprise AI Superpower skill {versions['skill']} · runtime {versions['runtime']}", flush=True)
