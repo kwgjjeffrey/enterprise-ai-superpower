@@ -42,8 +42,8 @@ Check the requested values against the form contract before submitting. If a val
 
 ```sh
 "${ENTERPRISE_AI_PYTHON:-python3}" "${ENTERPRISE_AI_SKILL_DIR:-$HOME/.agents/skills/enterprise-ai-superpower}/semantics/view_semantics_asset.py" recruitment/talent/list
-"${ENTERPRISE_AI_PYTHON:-python3}" "${ENTERPRISE_AI_SKILL_DIR:-$HOME/.agents/skills/enterprise-ai-superpower}/action/get_page_state.py" recruitment/talent/list
-"${ENTERPRISE_AI_PYTHON:-python3}" "${ENTERPRISE_AI_SKILL_DIR:-$HOME/.agents/skills/enterprise-ai-superpower}/action/invoke_a_page.py" recruitment/talent/list --params '{"q":"Benji Park"}'
+"${ENTERPRISE_AI_PYTHON:-python3}" "${ENTERPRISE_AI_SKILL_DIR:-$HOME/.agents/skills/enterprise-ai-superpower}/action/invoke_asset.py" recruitment/talent/list
+"${ENTERPRISE_AI_PYTHON:-python3}" "${ENTERPRISE_AI_SKILL_DIR:-$HOME/.agents/skills/enterprise-ai-superpower}/action/invoke_asset.py" recruitment/talent/list --params '{"q":"Benji Park"}'
 ```
 
 To inspect the available page map, view `recruitment --type page`. It lists pages, their sections and linked form pages. Search is a fallback for capabilities not identified by the map or catalog, especially unfamiliar APIs and tables. The commands and page rules here are sufficient for the ordinary page workflow: do not open both module guides as a prerequisite. Read [Semantics](../semantics/SKILL.md) only for discovery or metadata options not covered here; read [Actions](../action/SKILL.md) for Function/SQL commands or execution behavior not covered here. Search and view print YAML; Python imports return dictionaries.

@@ -15,7 +15,7 @@ The scaffold scans and validates before writing, begins a job through `recruitme
 
 A private local receipt records the import key, file hash, definition, table and acknowledged progress. `--receipt /path/receipt.json` selects its location; otherwise it lives in the user's runtime data directory. Retry an interrupted run with the same file, schema and --receipt. Both beginning and completion are idempotent, including pending semantic registration. Do not change source bytes or schema during a retry. A legacy receipt from the former non-idempotent append flow must be inspected manually; it is not silently converted. `import-cancel` can discard an owned unfinished job so an invalid schema can be corrected; it cannot delete a ready table.
 
-After success, use the returned semantic asset path in `run_sql` to verify the row count and sample data. Report the path, imported count and returned Semantics link. The browser Data tab uses the same SQL API. Sharing an asset definition does not share its data access.
+After success, use the returned semantic asset path with invoke and a sql parameter to verify the row count and sample data. Report the path, imported count and returned Semantics link. The browser Data tab uses the same SQL API. Sharing an asset definition does not share its data access.
 
 ## Create from a reference schema or without a file
 
@@ -24,19 +24,19 @@ Read the selected semantic table's columns using `semantics/view_semantics_asset
 Without source data, create the empty typed table directly:
 
 ```sh
-"${ENTERPRISE_AI_PYTHON:-python3}" "${ENTERPRISE_AI_SKILL_DIR:-$HOME/.agents/skills/enterprise-ai-superpower}/action/call_a_function.py" recruitment/api/user-tables/create --params '{"name":"my_source","description":"Purpose","columns":[{"name":"id","type":"text","description":"Identifier"}]}'
+"${ENTERPRISE_AI_PYTHON:-python3}" "${ENTERPRISE_AI_SKILL_DIR:-$HOME/.agents/skills/enterprise-ai-superpower}/action/invoke_asset.py" recruitment/api/user-tables/create --params '{"name":"my_source","description":"Purpose","columns":[{"name":"id","type":"text","description":"Identifier"}]}'
 ```
 
 ## Update existing data
 
 Read the exact selected asset and the user's requested change first. Do not create a second table as a substitute for updating it.
 
-For a personal table, `recruitment/api/user-tables/list` resolves its UUID and `recruitment/api/user-tables/append` appends reviewed rows using its existing columns. Inspect the source with `builder/table/import_table.py inspect`, convert it locally if needed, then call the append Function in bounded batches through the installed `call_a_function.py` or its `call(asset_path, params)` Python function:
+For a personal table, `recruitment/api/user-tables/list` resolves its UUID and `recruitment/api/user-tables/append` appends reviewed rows using its existing columns. Inspect the source with `builder/table/import_table.py inspect`, convert it locally if needed, then call the append Function in bounded batches through the installed `invoke_asset.py` or its `call(asset_path, params)` Python function:
 
 ```sh
-"${ENTERPRISE_AI_PYTHON:-python3}" "${ENTERPRISE_AI_SKILL_DIR:-$HOME/.agents/skills/enterprise-ai-superpower}/action/call_a_function.py" recruitment/api/user-tables/append --params '{"id":"<table UUID>","rows":[{"id":"example"}]}'
+"${ENTERPRISE_AI_PYTHON:-python3}" "${ENTERPRISE_AI_SKILL_DIR:-$HOME/.agents/skills/enterprise-ai-superpower}/action/invoke_asset.py" recruitment/api/user-tables/append --params '{"id":"<table UUID>","rows":[{"id":"example"}]}'
 ```
 
 Only append is currently implemented for ready personal tables. Replacing/removing rows or changing the schema is not an available generic operation: explain that limit when requested instead of silently appending. The append API is not an idempotent file import; after an uncertain response, query the actual data before further writes. The new-table import receipt must not be reused to append data.
 
-For an official recruiting table, use its existing domain write APIs with the current user's permission; the personal append endpoint does not apply. Verify the requested result with `action/run_sql.py` and return the same semantic asset path.
+For an official recruiting table, use its existing domain write APIs with the current user's permission; the personal append endpoint does not apply. Verify the requested result with `action/invoke_asset.py` and return the same semantic asset path.

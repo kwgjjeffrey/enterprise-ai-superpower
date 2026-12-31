@@ -137,7 +137,7 @@ def _ipc(channel, action):
                     raise RuntimeError('Runtime response is too large.')
                 if data.endswith(b'\n'):
                     try:
-                        reply=json.loads(data, parse_float=Decimal) if action.get('operation') == 'action.sql' else json.loads(data)
+                        reply=json.loads(data, parse_float=Decimal) if action.get('operation') in ('action.sql', 'action.invoke') else json.loads(data)
                         if reply.get('id')==request_id:
                             return reply['result']
                     except (ValueError,KeyError):
@@ -160,7 +160,7 @@ def _request(action):
                 parent = sql_trace.traceparent()
                 return _ipc(channel, {**action, '_traceparent': parent} if parent else action)
         except ConnectionError as error:
-            if action.get('operation') in ('action.function', 'action.page', 'extension.manage'):
+            if action.get('operation') in ('action.invoke', 'action.function', 'action.page', 'extension.manage'):
                 raise RuntimeError('The runtime restarted during an API operation. Its outcome is unknown. Read the actual application state before repeating it.') from error
             raise RuntimeError('The Chat connection was interrupted. Reconnect this tab before continuing.') from error
     with sql_trace.step('ats.skill.sql.runtime'):
@@ -178,7 +178,7 @@ def _request(action):
         opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
         with opener.open(call,timeout=170) as response:
             with sql_trace.step('ats.skill.sql.decode'):
-                return json.load(response, parse_float=Decimal) if action.get('operation') == 'action.sql' else json.load(response)
+                return json.load(response, parse_float=Decimal) if action.get('operation') in ('action.sql', 'action.invoke') else json.load(response)
 
 
 def request(action):
@@ -195,7 +195,12 @@ def display(action, output='json'):
         result=request(action)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         result={'ok':False,'error':{'message':str(error)}}
-    if output == 'reading' and result.get('ok') is True:
+    if output == 'invocation':
+        from utils.display_to_user import encode
+        if result.get('ok') is True:
+            result = {'path': result['path'], 'data': result['data']}
+        print(encode(result))
+    elif output == 'reading' and result.get('ok') is True:
         data = result.get('data')
         expected = action.get('params', {}).get('path')
         if (not isinstance(data, dict) or data.get('type') != 'reading'

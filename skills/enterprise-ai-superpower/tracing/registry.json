@@ -22,6 +22,23 @@
         "path": "skill/enterprise-ai-superpower/action/run_sql.py",
         "function": "_main"
       }
+    },
+    {
+      "id": "ats.chat.turn",
+      "description": "Agent work for a single submitted Chat request",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/chat.rs",
+        "function": "run"
+      },
+      "owner": "ats-skill",
+      "status": "active",
+      "entry": {
+        "kind": "internal"
+      },
+      "completion": {
+        "success": "The active harness returned the terminal response",
+        "failure": "Failed or cancelled before completion"
+      }
     }
   ],
   "spans": [
@@ -127,6 +144,62 @@
       "source": {
         "path": "skill/enterprise-ai-superpower/action/run_sql.py",
         "function": "_main"
+      }
+    },
+    {
+      "id": "ats.chat.page",
+      "description": "Read or update the active browser page",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/chat.rs",
+        "function": "run"
+      }
+    },
+    {
+      "id": "ats.agent.execute",
+      "description": "Handle a leased team step through delivery of its receipt",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/orchestration/worker.rs",
+        "function": "cycle"
+      }
+    },
+    {
+      "id": "ats.agent.skills",
+      "description": "Resolve the approved Agent App Skill versions for this account",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/orchestration/skills.rs",
+        "function": "resolve"
+      }
+    },
+    {
+      "id": "ats.agent.preload",
+      "description": "Collect ordered inputs on the approved runtime",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/orchestration/worker.rs",
+        "function": "preload"
+      }
+    },
+    {
+      "id": "ats.agent.local",
+      "description": "Run an approved read operation under the local installation lock",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/extensions/mod.rs",
+        "function": "preload"
+      }
+    },
+    {
+      "id": "ats.agent.model",
+      "description": "Dispatch a bounded turn and receive a structured result",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/orchestration/codex.rs",
+        "function": "infer"
+      }
+    },
+    {
+      "id": "ats.agent.report",
+      "description": "Send the receipt using the approved device credential",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/orchestration/worker.rs",
+        "function": "call"
       }
     }
   ]

@@ -25,6 +25,12 @@ def display_result(action, result):
     if not os.environ.get('ATS_PAGE_BRIDGE') or not isinstance(result, dict) or result.get('ok') is not True:
         return
     operation = action.get('operation')
+    if operation == 'action.invoke':
+        if 'assets' in result:
+            action = {'sql': action['params']['sql']}
+            operation = 'action.sql'
+        elif result.get('phase') in ('observed', 'executed'):
+            operation = 'action.page'
     if operation == 'action.sql':
         record = {'type': 'sql', 'sql': action['sql'], 'data': result['data']}
     elif operation == 'action.page':
