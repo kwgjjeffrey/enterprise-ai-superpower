@@ -10,7 +10,7 @@ For a concrete record by name use `invoke("primitive/search", {"q":"Budget","sco
 
 ## Work from an inline reference
 
-Use the attached reading first. The host already invoked its read function. `Source` gives the exact path and params. Preserve the selected text or rectangle. Follow `Continue` with the original selection, revision and cursor. If the version changes, obtain a fresh reference. For a catalog mention under `sem://assets/` inspect the decoded path with `view`.
+Use the attached reading first. The host already invoked its read function. `Source` gives the exact path and params. Preserve the selected text or rectangle. Follow `Continue` with the original selection, revision and cursor. If the version changes, obtain a fresh reference. Use `Related` or `references[].invoke` to follow a linked record. `Asset` and `assetPath` name capabilities for `view`. An inline mention matches the attached reading by its turn-local key. Only the read call identifies the data.
 
 | Capability | Inputs |
 | --- | --- |

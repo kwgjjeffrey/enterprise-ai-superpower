@@ -1,6 +1,6 @@
 ---
 name: enterprise-ai-superpower
-description: Work in Enterprise AI with Docs, Sheets, task lists, Calendar, Messages, Directory, Agent Apps, Agent Orchestration and recruiting. Use for Enterprise AI links, sem:// references, authorized workspace queries, page actions and connecting Glance on a Mac.
+description: Work in Enterprise AI with Docs, Sheets, task lists, Calendar, Messages, Directory, Agent Apps, Agent Orchestration and recruiting. Use for Enterprise AI links, inline references, authorized workspace queries, page actions and connecting Glance on a Mac.
 ---
 
 # Enterprise AI Superpower
