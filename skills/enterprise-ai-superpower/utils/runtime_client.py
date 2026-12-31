@@ -150,26 +150,21 @@ def _ipc(channel, action):
 
 def _request(action):
     channel=os.environ.get('ATS_PAGE_BRIDGE')
-    context={}
     if channel:
-        try:
-            context=json.loads((Path(channel)/'context.json').read_text())
-        except (OSError,ValueError):
-            pass
-    interrupted = False
-    if channel and (Path(channel)/'request').is_file() and _alive(channel):
-        # This transport works inside Codex's network-disabled shell sandbox.
+        # An in-chat operation is bound to this account and tab. Never migrate
+        # it to a global credential or launch a daemon from the sandbox.
+        if not (Path(channel)/'request').is_file() or not _alive(channel):
+            raise RuntimeError('The Chat connection expired. Reconnect this tab before continuing.')
         try:
             with sql_trace.step('ats.skill.sql.request'):
                 parent = sql_trace.traceparent()
                 return _ipc(channel, {**action, '_traceparent': parent} if parent else action)
-        except ConnectionError:
-            interrupted = True
+        except ConnectionError as error:
+            if action.get('operation') in ('action.function', 'action.page', 'extension.manage'):
+                raise RuntimeError('The runtime restarted during an API operation. Its outcome is unknown. Read the actual application state before repeating it.') from error
+            raise RuntimeError('The Chat connection was interrupted. Reconnect this tab before continuing.') from error
     with sql_trace.step('ats.skill.sql.runtime'):
         info,settings=ensure_runtime()
-    if interrupted and action.get('operation') in ('action.function', 'action.page', 'extension.manage'):
-        # The API may have committed before its reply was lost. Never replay an unknown write.
-        raise RuntimeError('The runtime restarted during an API operation. Its outcome is unknown; read the actual application state before repeating it.')
     with sqlite3.connect(f'file:{HOME / "runtime.sqlite3"}?mode=ro', uri=True) as database:
         row=database.execute("SELECT value FROM settings WHERE key='local_token'").fetchone()
     if not row:
@@ -179,7 +174,7 @@ def _request(action):
         parent = sql_trace.traceparent()
         if parent:
             action = {**action, '_traceparent': parent}
-        call=urllib.request.Request(f'http://127.0.0.1:{info["port"]}/api/execute',data=json.dumps({'action':action,'tabId':context.get('tab_id'),'userId':context.get('user_id')}).encode(),headers={'Origin':origin,'Authorization':'Bearer '+row[0],'Content-Type':'application/json'},method='POST')
+        call=urllib.request.Request(f'http://127.0.0.1:{info["port"]}/api/execute',data=json.dumps({'action':action}).encode(),headers={'Origin':origin,'Authorization':'Bearer '+row[0],'Content-Type':'application/json'},method='POST')
         opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
         with opener.open(call,timeout=170) as response:
             with sql_trace.step('ats.skill.sql.decode'):
