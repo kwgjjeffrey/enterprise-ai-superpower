@@ -6,6 +6,19 @@ Use `invoke(path, params?)` or `action/invoke_asset.py PATH --params JSON` for p
 
 For an installed app use its registered Skill. Otherwise inspect the named operation under `local` with [Semantics](../semantics/SKILL.md). Call it on the shared host with `python3 action/invoke_asset.py local/PUBLISHER/APP/OP --params '{}'` from this Skill's root. Use the exact declared parameters. Local reads work with no open Page. Keep writes explicit and verify the result before retrying. The installed Agent App Builder manages interval jobs separately.
 
+## Team preloads
+
+On a Team draft, inspect the registered App instructions and use `view(local/PUBLISHER/APP/OP)` to verify its read operation. Use the real publisher, App and operation names. Use portable paths so another participant can run the command on their own computer. Leave the command in the form for review. Do not execute it while drafting.
+
+For example, a lookup can receive a parameter named `room` from the event subject or from the first required handoff.
+
+```bash
+"$ENTERPRISE_AI_PYTHON" "$ENTERPRISE_AI_SKILL_DIR/action/invoke_asset.py" local/PUBLISHER/APP/OP --event-param room subject
+"$ENTERPRISE_AI_PYTHON" "$ENTERPRISE_AI_SKILL_DIR/action/invoke_asset.py" local/PUBLISHER/APP/OP --handoff-param room 0
+```
+
+These optional flags in Superpower 0.3.9+ read `EA_EVENT_JSON` and `EA_INPUTS_JSON`. The index follows the selected inputs of this step. Each flag may be repeated for different parameters and combined with fixed `--params`. A missing input or duplicate parameter stops the command before invocation. Bind values only to data parameters. Keep code, action names and query text under the reviewer's control. The result has `path` and `data`. The installed Skill supplies the interpretation. Other commands can read the same environment directly.
+
 ## Page
 
 Apply the parent page's business-state rules before following a write-form link. When the user has supplied the relevant state and the known contract rules out the change, explain that limit without opening a draft or trying a save. A rejected call is not the way to verify a rule already known. Read the actual record only when a missing fact can change that decision; do not substitute another mutation for the requested one.
