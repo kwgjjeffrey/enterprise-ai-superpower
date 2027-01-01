@@ -6,6 +6,12 @@ Use `invoke(path, params?)` or `action/invoke_asset.py PATH --params JSON` for p
 
 For an installed app use its registered Skill. Otherwise inspect the named operation under `local` with [Semantics](../semantics/SKILL.md). Call it on the shared host with `python3 action/invoke_asset.py local/PUBLISHER/APP/OP --params '{}'` from this Skill's root. Use the exact declared parameters. Local reads work with no open Page. Keep writes explicit and verify the result before retrying. The installed Agent App Builder manages interval jobs separately.
 
+## Team actions
+
+In an Agent Orchestration draft choose a Bash command step for a deterministic lookup, calculation or exact handoff. Set `agentKey` to `script`, supply `scriptName` and `script` and omit Agent instructions, Skills and preloads on that step. Use a published App operation when it already implements the rule. Never copy a business formula, example answer or secret into the command. Only the reviewed command runs, on its assignee's computer with Superpower 0.3.11 or later. Its entire standard output becomes the result visible to authorized recipients, including whitespace. Emit only the intended result, using `printf` without a newline for an exact token. Blank output gives no handoff. Errors stop the step. No model rewrites the result.
+
+Use an Agent step for judgment or writing. Its optional preloads are private inputs. Use the existing inputs and event variables below for either step kind. Keep all decisions to save, approve, run or accept with the person reviewing the plan.
+
 ## Team preloads
 
 On a Team draft, inspect the registered App instructions and use `view(local/PUBLISHER/APP/OP)` to verify its read operation. Use the real publisher, App and operation names. Use portable paths so another participant can run the command on their own computer. Leave the command in the form for review. Do not execute it while drafting.
