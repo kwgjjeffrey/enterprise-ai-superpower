@@ -179,6 +179,14 @@
       }
     },
     {
+      "id": "ats.agent.bash",
+      "description": "Run one reviewed Bash command before starting the agent",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/orchestration/bash.rs",
+        "function": "run"
+      }
+    },
+    {
       "id": "ats.agent.local",
       "description": "Run an approved read operation under the local installation lock",
       "source": {
