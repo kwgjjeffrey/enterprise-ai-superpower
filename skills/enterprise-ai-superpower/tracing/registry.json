@@ -39,6 +39,23 @@
         "success": "The active harness returned the terminal response",
         "failure": "Failed or cancelled before completion"
       }
+    },
+    {
+      "id": "ats.personal.delivery",
+      "description": "Process one subscription to one personal event",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/agents/worker.rs",
+        "function": "deliver"
+      },
+      "owner": "ats-skill",
+      "status": "candidate",
+      "entry": {
+        "kind": "internal"
+      },
+      "completion": {
+        "success": "The event was handled, explicitly skipped or durably deferred",
+        "failure": "A check, turn or receipt failed"
+      }
     }
   ],
   "spans": [
@@ -216,6 +233,46 @@
       "source": {
         "path": "skill/enterprise-ai-superpower/local-runtime/src/orchestration/worker.rs",
         "function": "call"
+      }
+    },
+    {
+      "id": "ats.personal.prepare",
+      "description": "Execute local precheck and ordered inputs",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/agents/prepare.rs",
+        "function": "run"
+      }
+    },
+    {
+      "id": "ats.personal.report",
+      "description": "Record an activity transition for a delivery",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/agents/worker.rs",
+        "function": "report"
+      }
+    },
+    {
+      "id": "ats.personal.chat",
+      "description": "Resume or open the bound native Chat conversation",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/agents/session.rs",
+        "function": "run"
+      }
+    },
+    {
+      "id": "ats.personal.tool",
+      "description": "Execute a registered Superpower command for this turn",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/channel.rs",
+        "function": "execute"
+      }
+    },
+    {
+      "id": "ats.personal.publish",
+      "description": "Publish an intended event with a run receipt",
+      "source": {
+        "path": "skill/enterprise-ai-superpower/local-runtime/src/broker.rs",
+        "function": "connector"
       }
     }
   ]

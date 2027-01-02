@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "enterprise-ai-superpower",
   "repository": "kwgjjeffrey/enterprise-ai-superpower",
-  "version": "0.3.11",
+  "version": "0.3.14",
   "sourceDirectory": "skill/enterprise-ai-superpower",
   "releaseChannel": "https://enterprise.superpowerapplications.com/downloads/enterprise-ai-superpower/stable.json",
   "artifactPaths": [
@@ -20,8 +20,8 @@
     "requirements-analysis.txt"
   ],
   "componentVersions": {
-    "skill": "0.3.11",
-    "runtime": "0.3.11"
+    "skill": "0.3.14",
+    "runtime": "0.3.14"
   },
   "sourceRepository": "https://github.com/kwgjjeffrey/enterprise-ai-superpower"
 }

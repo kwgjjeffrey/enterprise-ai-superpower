@@ -4,6 +4,7 @@ For new apps, use Agent App Builder at `$HOME/.agents/skills/agent-app-builder/S
 
 | Build target | Module |
 |---|---|
+| Personal Reactive Agent or Proactive Agent | [Agent](agent/SKILL.md) |
 | Portable API-driven page or analytics report | [Page](page/SKILL.md) |
 | Private typed table, file import or data update | [Table](table/SKILL.md) |
 | Local knowledge draft; indexing is not defined yet | [Wiki](wiki/SKILL.md) |

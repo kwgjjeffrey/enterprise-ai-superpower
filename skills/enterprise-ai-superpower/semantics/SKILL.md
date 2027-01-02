@@ -4,13 +4,17 @@ Use the [Talent and Application page map](../recruiting/SKILL.md) for ordinary r
 
 ## Choose a capability
 
-Use `search(query)` to find capabilities and `view(path)` to inspect their parameters, constraints, effects and results. Use `invoke(path, params)` to get data. An asset path names the capability. Supply the target ID, selection and any expected revision in params. When the capability and inputs are known, invoke it directly.
+Run `semantics/search_semantics_assets.py QUERY` for unfamiliar capabilities. Run `semantics/view_semantics_asset.py PATH` to inspect parameters, constraints, effects and results. Use the semantic path when present, otherwise the catalog asset path. Pass record identifiers, selection and revision to `action/invoke_asset.py PATH --params JSON`. Skip discovery when the inputs are known.
 
-For a concrete record by name use `invoke("primitive/search", {"q":"Budget","scope":"docs"})`. Use the chosen hit’s `invoke.path` and `invoke.params`. Check ambiguous hits before acting. Ordinary talent search uses `hcm/recruitment/talent/search` with `q` and optional filters.
+For a concrete record by name, run the following command and use the chosen hit’s `invoke.path` and `invoke.params`. Check ambiguous hits before acting. Talent search uses `hcm/recruitment/talent/search` with `q` and optional filters.
+
+```sh
+"$ENTERPRISE_AI_PYTHON" "$ENTERPRISE_AI_SKILL_DIR/action/invoke_asset.py" primitive/search --params '{"q":"Budget","scope":"docs"}'
+```
 
 ## Work from an inline reference
 
-Use the attached reading first. The host already invoked its read function. `Source` gives the exact path and params. Preserve the selected text or rectangle. Follow `Continue` with the original selection, revision and cursor. If the version changes, obtain a fresh reference. Use `Related` or `references[].invoke` to follow a linked record. `Asset` and `assetPath` name capabilities for `view`. An inline mention matches the attached reading by its turn-local key. Only the read call identifies the data.
+Use the attached reading first. The host already invoked its read function. `Source` gives the exact path and params. Preserve the selected text or rectangle. Follow `Continue` with the original selection, revision and cursor. If the version changes, obtain a fresh reference. Use `Related` or `references[].invoke` to follow a linked record. `Asset` and `assetPath` name capabilities for `view_semantics_asset.py`. An inline mention matches the attached reading by its turn-local key. Only the read call identifies the data.
 
 | Capability | Inputs |
 | --- | --- |
